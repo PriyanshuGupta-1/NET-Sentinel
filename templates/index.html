@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NET-Sentinel</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="container">
+
+            <div class="logo">
+
+                <h2>NET-Sentinel</h2>
+
+                <p>Network Anomaly Detection System</p>
+
+            </div>
+
+            <div class="header-right">
+
+                <span>Machine Learning Project</span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <h1>Network Traffic Analysis</h1>
+
+            <p>
+
+                Upload a network traffic dataset and classify every network
+                connection as <strong>Normal</strong> or <strong>Attack</strong>
+                using a trained XGBoost classifier.
+
+            </p>
+
+        </section>
+        <section class="upload-card">
+
+            <div class="upload-header">
+
+                <h2>Upload Dataset</h2>
+
+                <p>
+                    Select the network traffic dataset to begin the analysis.
+                </p>
+
+            </div>
+
+            <div class="upload-box">
+
+                <label for="csvFile" class="choose-btn">
+
+                    Choose File
+
+                </label>
+
+                <input
+                    type="file"
+                    id="csvFile"
+                    accept=".csv,.txt"
+                    hidden
+                >
+
+                <span id="fileName">
+
+                    No file selected
+
+                </span>
+
+            </div>
+
+            <button id="analyzeBtn">
+
+                Analyze Dataset
+
+            </button>
+
+        </section>
+
+
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <span>Total Records</span>
+
+                <h2 id="totalRecords">0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span>Normal Connections</span>
+
+                <h2 id="normalCount">0</h2>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span>Attack Connections</span>
+
+                <h2 id="attackCount">0</h2>
+
+            </div>
+
+        </section>
+        <section class="charts">
+
+            <div class="chart-card">
+
+                <div class="card-header">
+
+                    <h3>Traffic Distribution</h3>
+
+                    <p>Overall prediction ratio</p>
+
+                </div>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+
+            <div class="chart-card">
+
+                <div class="card-header">
+
+                    <h3>Detection Summary</h3>
+
+                    <p>Normal vs Attack Connections</p>
+
+                </div>
+
+                <canvas id="barChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="table-section">
+
+            <div class="table-top">
+
+                <div>
+
+                    <h3>Prediction Summary</h3>
+
+                    <p id="predictionInfo">
+
+                        Showing first 50 predictions
+
+                    </p>
+
+                </div>
+
+                <button id="downloadBtn">
+
+                    Export CSV
+
+                </button>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+                            <th>Prediction</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="predictionTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
