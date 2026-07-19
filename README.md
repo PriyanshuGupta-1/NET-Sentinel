@@ -22,6 +22,7 @@ The project is built using **Flask** for the backend and **XGBoost** for predict
 ## Tech Stack
 
 ### Machine Learning
+
 - Python
 - XGBoost
 - Scikit-learn
@@ -29,15 +30,18 @@ The project is built using **Flask** for the backend and **XGBoost** for predict
 - NumPy
 
 ### Backend
+
 - Flask
 
 ### Frontend
+
 - HTML
 - CSS
 - JavaScript
 - Chart.js
 
 ### Deployment
+
 - GitHub
 - Render
 
@@ -45,17 +49,19 @@ The project is built using **Flask** for the backend and **XGBoost** for predict
 
 ## Project Structure
 
-```
+```text
 NET-Sentinel
 │
 ├── app.py
 ├── data/
+├── images/
 ├── notebooks/
 ├── saved_models/
 ├── static/
 ├── templates/
 ├── utils/
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
 
 ---
@@ -69,8 +75,8 @@ NET-Sentinel
    - Total Records
    - Normal Connections
    - Attack Connections
-   - Traffic Distribution Charts
-   - Prediction Table
+   - Traffic Distribution
+   - Prediction Summary
 
 ---
 
@@ -102,7 +108,7 @@ python app.py
 
 Open your browser and visit
 
-```
+```text
 http://127.0.0.1:5000
 ```
 
@@ -112,20 +118,20 @@ http://127.0.0.1:5000
 
 ### Home Page
 
-> Add screenshot here
+![Home Page](images/home.png)
 
 ### Analysis Dashboard
 
-> Add screenshot here
+![Analysis Dashboard](images/dashboard.png)
 
 ---
 
 ## Future Improvements
 
-- Support multi-class attack prediction
-- Real-time packet capture and analysis
-- Prediction history
-- REST API for external applications
+- Multi-class attack classification
+- Real-time network traffic monitoring
+- Store previous prediction history
+- REST API support
 
 ---
 
